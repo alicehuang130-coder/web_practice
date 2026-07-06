@@ -574,6 +574,76 @@ button {
   }
 }
 
+/* ===== Map ===== */
+.map-container {
+  height: 400px;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-container .leaflet-control-zoom a {
+  color: var(--text);
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+.map-container .leaflet-control-zoom a:hover {
+  background: var(--bg-soft);
+  color: var(--accent);
+}
+
+.map-container .leaflet-control-attribution {
+  font-size: 0.6875rem;
+  background: rgba(57, 62, 65, 0.75);
+  color: var(--color-warm-gray);
+}
+
+html[data-theme="light"] .map-container .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
+}
+
+.map-container .leaflet-control-attribution a {
+  color: var(--accent);
+}
+
+.map-marker {
+  background: transparent;
+  border: none;
+}
+
+.map-marker__pin {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--accent);
+  border: 3px solid var(--color-cream);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .map-marker__pin {
+  border-color: #ffffff;
+}
+
+.map-container .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-container .leaflet-popup-tip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
 /* ===== About / Features ===== */
 .section-about {
   background: var(--bg-soft);
