@@ -1007,6 +1007,22 @@ html[data-theme="light"] .map-marker__pin {
   text-align: center;
 }
 
+.visitor-count {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin-bottom: 0.75rem;
+}
+
+.visitor-count__value {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-count--error .visitor-count__value {
+  color: var(--text-muted);
+}
+
 .copyright {
   color: var(--text-muted);
   font-size: 0.8125rem;

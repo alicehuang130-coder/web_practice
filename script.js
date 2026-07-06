@@ -2,6 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "portfolio-theme";
+  const VISITOR_COUNT_KEY = "alicehuang-web-practice-portfolio-views";
+  const VISITOR_COUNT_API = "https://countapi.mileshilliard.com/api/v1";
   const header = document.querySelector(".site-header");
   const navToggle = document.getElementById("nav-toggle");
   const siteNav = document.getElementById("site-nav");
@@ -149,6 +151,29 @@
     }
   }
 
+  function initVisitorCount() {
+    const countEl = document.getElementById("visitor-count");
+    const wrapperEl = countEl ? countEl.closest(".visitor-count") : null;
+    if (!countEl) return;
+
+    fetch(VISITOR_COUNT_API + "/hit/" + VISITOR_COUNT_KEY)
+      .then(function (res) {
+        if (!res.ok) throw new Error("Visitor count request failed");
+        return res.json();
+      })
+      .then(function (data) {
+        const count = Number(data.value);
+        if (Number.isNaN(count)) throw new Error("Invalid visitor count");
+        countEl.textContent = count.toLocaleString("zh-Hant");
+      })
+      .catch(function () {
+        countEl.textContent = "—";
+        if (wrapperEl) {
+          wrapperEl.classList.add("visitor-count--error");
+        }
+      });
+  }
+
   function initMap() {
     const mapEl = document.getElementById("map");
     if (!mapEl || typeof L === "undefined") return;
@@ -188,6 +213,7 @@
     initSmoothScroll();
     initReveal();
     initYear();
+    initVisitorCount();
     initMap();
   });
 })();
